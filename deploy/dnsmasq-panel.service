@@ -1,0 +1,19 @@
+[Unit]
+Description=dnsmasq-panel - Rust dnsmasq management panel
+Documentation=https://github.com/
+After=network.target dnsmasq.service
+Wants=dnsmasq.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+EnvironmentFile=-/etc/default/dnsmasq-panel
+ExecStart=/usr/local/bin/dnsmasq-panel
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

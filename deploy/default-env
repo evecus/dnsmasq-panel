@@ -1,0 +1,11 @@
+# dnsmasq-panel 环境变量示例
+# 安装脚本会生成带随机密码的版本：/etc/default/dnsmasq-panel
+
+DNSMASQ_CONF=/etc/dnsmasq.conf
+DNSMASQ_BACKUP_DIR=/etc/dnsmasq-panel/backups
+
+# 仅内网访问可保持 0.0.0.0；如只在本机访问改成 127.0.0.1
+PANEL_BIND=0.0.0.0:8080
+
+PANEL_USER=admin
+PANEL_PASS=change-me

@@ -1,0 +1,22 @@
+[package]
+name = "dnsmasq-panel"
+version = "0.1.0"
+edition = "2021"
+description = "A Rust-powered dnsmasq management panel for Debian side routers"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.7", features = ["form"] }
+base64 = "0.22"
+chrono = { version = "0.4", features = ["clock"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+urlencoding = "2"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
+opt-level = 2
